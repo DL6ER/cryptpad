@@ -324,6 +324,26 @@ module.exports = {
      */
     logFeedback: false,
 
+    /*  When set to `true` the server watches `data/decrees/decree.ndjson`
+     *  at runtime and applies any newly appended lines to the live Env
+     *  (custom limits, admin keys, etc.) without requiring a restart.
+     *
+     *  This is useful if you drive CryptPad from an external system
+     *  (e.g. your own subscription service writing SET_QUOTA decrees,
+     *  or an operator script appending ADD_ADMIN_KEY decrees) and want
+     *  the change to take effect immediately rather than at the next
+     *  restart.
+     *
+     *  Default behaviour (false) keeps the existing semantics: decrees
+     *  written via admin-rpc apply live, decrees written by anything else
+     *  apply only on next restart. If you enable this you trust that any
+     *  process which can append to decree.ndjson is allowed to mutate
+     *  server state. In a typical setup that file is owned by the cryptpad
+     *  user and writable only by the cryptpad process, so the file's
+     *  permissions are the access boundary.
+     */
+    watchDecreesForLiveReload: false,
+
     /*  CryptPad supports verbose logging
      *  (false by default)
      */
